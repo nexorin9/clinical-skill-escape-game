@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>临床技能密室逃脱 - 复盘报告</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e8e8e8;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .header-left h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .header-left .subtitle {
+      color: #7f8c8d;
+      font-size: 1rem;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 15px;
+    }
+
+    .action-btn {
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+    }
+
+    .action-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: #7f8c8d;
+      font-size: 1.2rem;
+    }
+
+    .score-overview {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .grade-display {
+      font-size: 6rem;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+
+    .grade-s { color: #f1c40f; text-shadow: 0 0 30px rgba(241, 196, 15, 0.5); }
+    .grade-a { color: #2ecc71; }
+    .grade-b { color: #3498db; }
+    .grade-c { color: #f39c12; }
+    .grade-d { color: #e67e22; }
+    .grade-f { color: #e74c3c; }
+
+    .score-value {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+
+    .score-label {
+      color: #7f8c8d;
+      font-size: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #95a5a6;
+      font-size: 0.9rem;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #3498db;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      border-left: 3px solid #3498db;
+    }
+
+    .timeline-item.correct {
+      border-left-color: #2ecc71;
+    }
+
+    .timeline-item.incorrect {
+      border-left-color: #e74c3c;
+    }
+
+    .timeline-index {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(52, 152, 219, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .timeline-item.correct .timeline-index {
+      background: rgba(46, 204, 113, 0.3);
+      color: #2ecc71;
+    }
+
+    .timeline-item.incorrect .timeline-index {
+      background: rgba(231, 76, 60, 0.3);
+      color: #e74c3c;
+    }
+
+    .timeline-content {
+      flex: 1;
+    }
+
+    .timeline-desc {
+      color: #ecf0f1;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .timeline-choice {
+      color: #95a5a6;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .timeline-feedback {
+      color: #bdc3c7;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .timeline-score {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #3498db;
+      flex-shrink: 0;
+    }
+
+    .timeline-score.positive {
+      color: #2ecc71;
+    }
+
+    .timeline-score.negative {
+      color: #e74c3c;
+    }
+
+    .radar-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #radarCanvas {
+      max-width: 100%;
+    }
+
+    .weakness-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .weakness-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .weakness-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .weakness-category {
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .weakness-accuracy {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .weakness-accuracy.good {
+      background: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+    }
+
+    .weakness-accuracy.medium {
+      background: rgba(243, 156, 18, 0.2);
+      color: #f39c12;
+    }
+
+    .weakness-accuracy.poor {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+    }
+
+    .weakness-stats {
+      color: #95a5a6;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .weakness-suggestions {
+      list-style: none;
+      padding: 0;
+    }
+
+    .weakness-suggestions li {
+      color: #bdc3c7;
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .weakness-suggestions li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #3498db;
+    }
+
+    .suggestions-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .suggestions-list li {
+      color: #ecf0f1;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .suggestion-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(52, 152, 219, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 15px 25px;
+      background: #2ecc71;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: #e74c3c;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .header-right {
+        flex-direction: column;
+      }
+
+      .action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>📊 复盘报告</h1>
+        <p class="subtitle" id="caseTitle">加载中...</p>
+      </div>
+      <div class="header-right">
+        <button class="action-btn secondary" onclick="exportMarkdown()">
+          📄 导出 Markdown
+        </button>
+        <button class="action-btn secondary" onclick="backToLobby()">
+          🏠 返回大厅
+        </button>
+      </div>
+    </header>
+
+    <div id="loadingState" class="loading">正在加载复盘数据...</div>
+
+    <div id="reportContent" style="display: none;">
+      <div class="score-overview">
+        <div class="score-label">综合得分</div>
+        <div class="score-value" id="totalScore">0</div>
+        <div class="grade-display" id="gradeDisplay">A</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" id="decisionCount">0</div>
+            <div class="stat-label">决策次数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="correctCount">0</div>
+            <div class="stat-label">正确次数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="accuracy">0%</div>
+            <div class="stat-label">正确率</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalTime">0秒</div>
+            <div class="stat-label">总用时</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">📈 弱点分析</h3>
+        <div class="radar-container">
+          <canvas id="radarCanvas" width="400" height="400"></canvas>
+        </div>
+        <div class="weakness-list" id="weaknessList"></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">📋 决策历史</h3>
+        <div class="timeline" id="decisionTimeline"></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">💡 改进建议</h3>
+        <ul class="suggestions-list" id="suggestionsList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/review-client.js"></script>
+</body>
+</html>

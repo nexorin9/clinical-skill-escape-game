@@ -1,0 +1,192 @@
+{
+  "id": "acute-abdomen",
+  "title": "急性腹痛",
+  "category": "digestive",
+  "difficulty": "easy",
+  "description": "患者因突发腹痛急诊入院，需要在限定时间内做出诊断和治疗决策",
+  "rootNodeId": "node-1",
+  "nodes": [
+    {
+      "id": "node-1",
+      "description": "患者男性，45岁，因\"突发上腹痛2小时\"急诊入院。疼痛剧烈，呈持续性刀割样，向后背放射。查体：神志清楚痛苦面容，血压100/60mmHg，心率110次/分，腹肌紧张，上腹部压痛明显。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "立即抽血查血常规、淀粉酶、脂肪酶，建立静脉通道",
+          "isCorrect": true,
+          "scoreModifier": 10,
+          "feedback": "正确！第一时间建立静脉通道和抽血检查是急性腹痛的规范处理"
+        },
+        {
+          "id": "opt-2",
+          "text": "直接行腹部CT检查",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "不合适，急性腹痛应先完善实验室检查"
+        },
+        {
+          "id": "opt-3",
+          "text": "先口服止痛药缓解疼痛",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "错误！未明确诊断前使用止痛药可能掩盖病情"
+        },
+        {
+          "id": "opt-4",
+          "text": "观察30分钟后复诊",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "不合适，急性腹痛需及时处理"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 10,
+      "nextNodes": [
+        "node-2"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-2",
+      "description": "实验室回报：血常规WBC 15×10⁹/L，淀粉酶 280U/L（正常<100），脂肪酶 320U/L（正常<60）。血气分析pH 7.3。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "诊断急性胰腺炎，给予禁食、胃肠减压、奥美拉唑、生长抑素",
+          "isCorrect": true,
+          "scoreModifier": 15,
+          "feedback": "正确！根据检验结果和临床表现，急性胰腺炎诊断明确"
+        },
+        {
+          "id": "opt-2",
+          "text": "继续观察，2小时后再复查血常规",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "不合适，检验结果提示急性胰腺炎"
+        },
+        {
+          "id": "opt-3",
+          "text": "给予抗生素治疗",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "急性胰腺炎以保守治疗为主，轻症无需立即抗生素"
+        }
+      ],
+      "timeLimit": 90,
+      "score": 15,
+      "nextNodes": [
+        "node-3"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-3",
+      "description": "治疗6小时后患者腹痛未缓解，并出现发热38.5℃，心率130次/分，呼吸急促25次/分，血压90/55mmHg。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "考虑重症胰腺炎伴休克，快速补液扩容，转ICU",
+          "isCorrect": true,
+          "scoreModifier": 20,
+          "feedback": "正确！出现血流动力学不稳定需转入ICU加强监护"
+        },
+        {
+          "id": "opt-2",
+          "text": "加大生长抑素剂量，继续保守治疗",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "不合适，出现休克需积极液体复苏"
+        },
+        {
+          "id": "opt-3",
+          "text": "急诊手术探查",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "胰腺炎手术适应症需严格把握"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 20,
+      "nextNodes": [
+        "node-4"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-4",
+      "description": "ICU复苏后生命体征一过性稳定，但患者仍持续发热，腹部CT显示胰腺坏死范围>50%，血钙1.8mmol/L。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "诊断重症急性胰腺炎伴胰腺坏死，继续ICU治疗，适时考虑介入穿刺引流",
+          "isCorrect": true,
+          "scoreModifier": 15,
+          "feedback": "正确！重症胰腺炎伴坏死需内外科协作处理"
+        },
+        {
+          "id": "opt-2",
+          "text": "立即开腹手术清除坏死组织",
+          "isCorrect": false,
+          "scoreModifier": -15,
+          "feedback": "胰腺坏死手术时机需慎重，过早手术会增加并发症"
+        },
+        {
+          "id": "opt-3",
+          "text": "转普通病房继续保守治疗",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "不合适，坏死性胰腺炎需ICU监护"
+        }
+      ],
+      "timeLimit": 90,
+      "score": 20,
+      "nextNodes": [
+        "node-5"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-5",
+      "description": "经过10天重症监护，患者病情逐渐稳定，体温正常，可进流质饮食。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "继续逐步过渡饮食，监测引流液和腹部体征，择期复查CT",
+          "isCorrect": true,
+          "scoreModifier": 10,
+          "feedback": "正确！病情稳定后逐步恢复饮食，择期评估胰腺坏死范围"
+        },
+        {
+          "id": "opt-2",
+          "text": "立即出院门诊随访",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "过早出院可能遗漏并发症"
+        },
+        {
+          "id": "opt-3",
+          "text": "行ERCP检查排除胆管结石",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "患者已稳定，无需急诊ERCP"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 10,
+      "nextNodes": [
+        "node-6"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-6",
+      "description": "患者康复出院，2周后门诊复查，血常规正常，CT提示胰腺坏死区域逐渐机化。",
+      "narrative": "恭喜通关！患者经过规范的内科保守治疗和ICU监护，病情好转出院。急性胰腺炎的治疗重点在于早期识别重症、及时液体复苏和多学科协作管理。",
+      "options": [],
+      "timeLimit": 30,
+      "score": 5,
+      "nextNodes": [],
+      "isEndNode": true
+    }
+  ]
+}

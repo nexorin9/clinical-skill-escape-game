@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>临床技能密室逃脱 - 游戏进行中</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e8e8e8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .header-left h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .header-left .case-title {
+      color: #7f8c8d;
+      font-size: 1rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .score-display {
+      text-align: center;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: #95a5a6;
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #3498db;
+    }
+
+    .timer-display {
+      text-align: center;
+      padding: 15px 25px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .timer-label {
+      font-size: 0.85rem;
+      color: #95a5a6;
+    }
+
+    .timer-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      color: #2ecc71;
+    }
+
+    .timer-value.warning {
+      color: #f39c12;
+    }
+
+    .timer-value.danger {
+      color: #e74c3c;
+      animation: pulse 0.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .game-content {
+      display: grid;
+      gap: 25px;
+    }
+
+    .narrative-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+      border-left: 4px solid #3498db;
+    }
+
+    .narrative-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #ecf0f1;
+    }
+
+    .options-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .options-title {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #3498db;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .option-btn {
+      padding: 20px 25px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #3498db;
+      transform: translateX(5px);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      background: rgba(52, 152, 219, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .feedback-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+      display: none;
+    }
+
+    .feedback-section.show {
+      display: block;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .feedback-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .feedback-icon.correct {
+      background: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+    }
+
+    .feedback-icon.incorrect {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+    }
+
+    .feedback-title {
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .feedback-score {
+      font-size: 1rem;
+      color: #3498db;
+      margin-top: 5px;
+    }
+
+    .feedback-text {
+      color: #bdc3c7;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .next-btn {
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .card-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .card-section.show {
+      display: block;
+    }
+
+    .card-title {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .card-content {
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    .progress-step.completed {
+      background: #2ecc71;
+    }
+
+    .progress-step.current {
+      background: #3498db;
+    }
+
+    .game-over-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      display: none;
+    }
+
+    .game-over-section.show {
+      display: block;
+    }
+
+    .game-over-title {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .game-over-grade {
+      font-size: 5rem;
+      font-weight: 700;
+      margin: 30px 0;
+    }
+
+    .grade-s { color: #f1c40f; text-shadow: 0 0 30px rgba(241, 196, 15, 0.5); }
+    .grade-a { color: #2ecc71; }
+    .grade-b { color: #3498db; }
+    .grade-c { color: #f39c12; }
+    .grade-d { color: #e67e22; }
+    .grade-f { color: #e74c3c; }
+
+    .game-over-score {
+      font-size: 1.5rem;
+      color: #bdc3c7;
+      margin-bottom: 30px;
+    }
+
+    .game-over-score span {
+      color: #3498db;
+      font-weight: 700;
+    }
+
+    .game-over-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+    }
+
+    .action-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: #7f8c8d;
+      font-size: 1.2rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 15px 25px;
+      background: #2ecc71;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: #e74c3c;
+    }
+
+    .connection-status {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-dot.connected { background: #2ecc71; }
+    .status-dot.disconnected { background: #e74c3c; }
+  </style>
+</head>
+<body>
+  <div class="connection-status">
+    <span class="status-dot" id="wsStatus"></span>
+    <span id="wsStatusText">连接中...</span>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>🎮 游戏进行中</h1>
+        <p class="case-title" id="caseTitle">加载中...</p>
+      </div>
+      <div class="header-right">
+        <div class="score-display">
+          <div class="score-label">当前得分</div>
+          <div class="score-value" id="scoreValue">0</div>
+        </div>
+        <div class="timer-display">
+          <div class="timer-label">剩余时间</div>
+          <div class="timer-value" id="timerValue">--</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="loadingState" class="loading">正在加载游戏数据...</div>
+
+    <div id="gameContent" class="game-content" style="display: none;">
+      <div class="progress-bar" id="progressBar"></div>
+
+      <div class="narrative-section" id="narrativeSection">
+        <p class="narrative-text" id="narrativeText"></p>
+      </div>
+
+      <div class="card-section" id="cardSection">
+        <p class="card-title">📋 最新检查结果</p>
+        <div class="card-content" id="cardContent"></div>
+      </div>
+
+      <div class="options-section" id="optionsSection">
+        <h3 class="options-title">请选择你的决策：</h3>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="feedback-section" id="feedbackSection">
+        <div class="feedback-header">
+          <div class="feedback-icon" id="feedbackIcon">✓</div>
+          <div>
+            <h3 class="feedback-title" id="feedbackTitle">反馈</h3>
+            <p class="feedback-score" id="feedbackScore"></p>
+          </div>
+        </div>
+        <p class="feedback-text" id="feedbackText"></p>
+        <button class="next-btn" id="nextBtn">下一关 →</button>
+      </div>
+    </div>
+
+    <div class="game-over-section" id="gameOverSection">
+      <h2 class="game-over-title">🏁 游戏结束</h2>
+      <div class="game-over-grade" id="gameOverGrade">A</div>
+      <p class="game-over-score">最终得分：<span id="finalScore">0</span> 分</p>
+      <p class="game-over-score" id="gameOverStats"></p>
+      <div class="game-over-actions">
+        <button class="action-btn primary" onclick="viewReview()">📊 查看复盘</button>
+        <button class="action-btn secondary" onclick="backToLobby()">🏠 返回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/game-client.js"></script>
+</body>
+</html>

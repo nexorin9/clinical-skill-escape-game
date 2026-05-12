@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+*.log
+
+# Runtime data
+data/*.db
+logs/
+
+# Build output
+dist/
+build/
+
+# Cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.tmp
+*.temp
+score.json

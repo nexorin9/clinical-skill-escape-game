@@ -1,0 +1,152 @@
+{
+  "id": "heart-attack",
+  "title": "急性心肌梗死",
+  "category": "cardiovascular",
+  "difficulty": "easy",
+  "description": "患者因胸痛急诊，需在黄金时间窗内做出诊疗决策",
+  "rootNodeId": "node-1",
+  "nodes": [
+    {
+      "id": "node-1",
+      "description": "患者男性，58岁，因\"持续胸痛2小时\"急诊入院。疼痛位于胸骨后压榨样，向左肩颈部放射，伴大汗淋漓。血压150/90mmHg，心率90次/分，双肺未闻及湿啰音。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "立即做18导联心电图，抽血查心肌酶谱、血常规，建立静脉通道",
+          "isCorrect": true,
+          "scoreModifier": 10,
+          "feedback": "正确！心电图和心肌酶是诊断急性心梗的必要检查"
+        },
+        {
+          "id": "opt-2",
+          "text": "先给止痛药，然后观察",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "错误！未确诊前不宜使用止痛药"
+        },
+        {
+          "id": "opt-3",
+          "text": "直接送导管室行冠脉造影",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "不合适，应先完成心电图和实验室检查"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 10,
+      "nextNodes": [
+        "node-2"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-2",
+      "description": "心电图显示：V1-V4导联ST段弓背向上抬高0.2-0.4mV。心肌酶谱：肌钙蛋白I 2.5ng/mL（正常<0.04），CK-MB 85U/L（正常<25）。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "诊断急性前壁STEMI，嚼服阿司匹林300mg+氯吡格雷600mg，激活导管室",
+          "isCorrect": true,
+          "scoreModifier": 15,
+          "feedback": "正确！STEMI诊断明确，需双抗治疗并启动再灌注流程"
+        },
+        {
+          "id": "opt-2",
+          "text": "等待心肌酶结果确认后再治疗",
+          "isCorrect": false,
+          "scoreModifier": -12,
+          "feedback": "错误！STEMI需立即处理，时间就是心肌"
+        },
+        {
+          "id": "opt-3",
+          "text": "给予低分子肝素抗凝治疗",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "抗凝是治疗的一部分，但需先激活导管室"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 15,
+      "nextNodes": [
+        "node-3"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-3",
+      "description": "患者在转运途中突然出现意识丧失，心电监护示室颤。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "立即非同步直流电除颤200J，同时胸外按压",
+          "isCorrect": true,
+          "scoreModifier": 20,
+          "feedback": "正确！室颤需立即电除颤，这是恢复灌注的最快方式"
+        },
+        {
+          "id": "opt-2",
+          "text": "静脉推注胺碘酮150mg",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "室颤时应立即电除颤，药物不是首选"
+        },
+        {
+          "id": "opt-3",
+          "text": "继续转运至导管室",
+          "isCorrect": false,
+          "scoreModifier": -15,
+          "feedback": "危险！室颤时必须原地抢救"
+        }
+      ],
+      "timeLimit": 45,
+      "score": 20,
+      "nextNodes": [
+        "node-4"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-4",
+      "description": "除颤后患者恢复窦性心律，意识转清，血压100/65mmHg，心率95次/分。此时导管室已准备好。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "直接送入导管室行急诊PCI",
+          "isCorrect": true,
+          "scoreModifier": 15,
+          "feedback": "正确！患者已恢复稳定，应尽快行血运重建"
+        },
+        {
+          "id": "opt-2",
+          "text": "先收入CCU观察生命体征",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "STEMI患者除颤恢复后应尽快行PCI"
+        },
+        {
+          "id": "opt-3",
+          "text": "静脉溶栓治疗",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "有介入条件时优先PCI，溶栓是备选"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 15,
+      "nextNodes": [
+        "node-5"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-5",
+      "description": "冠脉造影显示：左前降支近段完全闭塞，TIMI血流0级。于LAD近段植入支架1枚，TIMI血流恢复3级。",
+      "narrative": "手术成功！患者血流恢复，胸痛缓解，生命体征平稳。术后需继续双抗治疗、心电监护、控制危险因素。",
+      "options": [],
+      "timeLimit": 30,
+      "score": 10,
+      "nextNodes": [],
+      "isEndNode": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "clinical-skill-escape-game",
+  "version": "1.0.0",
+  "description": "临床技能密室逃脱闯关游戏 - 将临床病例设计为密室逃脱式闯关游戏",
+  "main": "dist/cli/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli/main.js",
+    "dev": "tsc && node dist/cli/main.js",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "clinical",
+    "medical",
+    "education",
+    "game",
+    "escape-room"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "chalk": "^4.1.2",
+    "ws": "^8.16.0",
+    "sql.js": "^1.10.0",
+    "inquirer": "^8.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/ws": "^8.5.10",
+    "@types/sql.js": "^1.4.9",
+    "@types/inquirer": "^8.2.10",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.11"
+  }
+}

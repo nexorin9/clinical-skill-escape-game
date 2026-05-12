@@ -1,0 +1,185 @@
+{
+  "id": "pneumonia",
+  "title": "社区获得性肺炎",
+  "category": "respiratory",
+  "difficulty": "easy",
+  "description": "患者因发热咳嗽入院，需要评估严重程度并制定抗感染方案",
+  "rootNodeId": "node-1",
+  "nodes": [
+    {
+      "id": "node-1",
+      "description": "患者女性，32岁，因\"发热、咳嗽、咳痰3天\"就诊。体温38.5℃，呼吸平稳，双肺呼吸音粗，右下肺可闻及湿啰音。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "查血常规、C反应蛋白、胸片，初步评估病情",
+          "isCorrect": true,
+          "scoreModifier": 10,
+          "feedback": "正确！CAP评估需完善实验室和影像检查"
+        },
+        {
+          "id": "opt-2",
+          "text": "直接使用抗生素治疗",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "不合适，应先完善检查评估病情"
+        },
+        {
+          "id": "opt-3",
+          "text": "回家休息，多喝水，1周后复诊",
+          "isCorrect": false,
+          "scoreModifier": -10,
+          "feedback": "需警惕肺炎可能，应完善检查"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 10,
+      "nextNodes": [
+        "node-2"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-2",
+      "description": "血常规：WBC 12×10⁹/L，NE% 85%，CRP 85mg/L。胸片：右肺下叶片状高密度影。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "诊断右肺肺炎，根据CURB-65评分评估严重程度，制定抗感染方案",
+          "isCorrect": true,
+          "scoreModifier": 15,
+          "feedback": "正确！CAP需使用CURB-65评分指导治疗场所决策"
+        },
+        {
+          "id": "opt-2",
+          "text": "诊断肺炎，直接门诊输液治疗",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "需先评估严重程度再决定治疗场所"
+        },
+        {
+          "id": "opt-3",
+          "text": "进一步行CT检查",
+          "isCorrect": false,
+          "scoreModifier": -3,
+          "feedback": "胸片已明确诊断，无需过度检查"
+        }
+      ],
+      "timeLimit": 90,
+      "score": 15,
+      "nextNodes": [
+        "node-3"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-3",
+      "description": "CURB-65评分：意识清楚，血压正常，呼吸频率18次/分，血氧饱和度96%，年龄32岁。评分为0分。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "轻度肺炎，可门诊治疗，口服抗生素+对症支持",
+          "isCorrect": true,
+          "scoreModifier": 10,
+          "feedback": "正确！CURB-65=0分适合门诊治疗"
+        },
+        {
+          "id": "opt-2",
+          "text": "收住院治疗",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "CURB-65=0分无需住院，门诊治疗即可"
+        },
+        {
+          "id": "opt-3",
+          "text": "住ICU",
+          "isCorrect": false,
+          "scoreModifier": -12,
+          "feedback": "不符合ICU收治指征"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 10,
+      "nextNodes": [
+        "node-4"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-4",
+      "description": "门诊治疗3天后，患者仍有发热，体温38℃，咳嗽咳痰未见明显好转。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "复查血常规+CRP，评估疗效，必要时调整抗生素",
+          "isCorrect": true,
+          "scoreModifier": 12,
+          "feedback": "正确！疗效不佳需复查评估并调整方案"
+        },
+        {
+          "id": "opt-2",
+          "text": "继续原方案治疗",
+          "isCorrect": false,
+          "scoreModifier": -8,
+          "feedback": "3天无效需重新评估"
+        },
+        {
+          "id": "opt-3",
+          "text": "直接升级抗生素",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "应先复查评估再调整"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 12,
+      "nextNodes": [
+        "node-5"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-5",
+      "description": "复查结果：WBC 11×10⁹/L，CRP 60mg/L，较前下降。体温略有下降趋势。",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "继续当前方案，再观察2-3天，门诊随访",
+          "isCorrect": true,
+          "scoreModifier": 8,
+          "feedback": "正确！炎症指标下降说明治疗有效"
+        },
+        {
+          "id": "opt-2",
+          "text": "立即更换抗生素",
+          "isCorrect": false,
+          "scoreModifier": -6,
+          "feedback": "指标已有好转，无需急于换药"
+        },
+        {
+          "id": "opt-3",
+          "text": "住院静脉输液",
+          "isCorrect": false,
+          "scoreModifier": -5,
+          "feedback": "病情好转中，可继续门诊治疗"
+        }
+      ],
+      "timeLimit": 60,
+      "score": 8,
+      "nextNodes": [
+        "node-6"
+      ],
+      "isEndNode": false
+    },
+    {
+      "id": "node-6",
+      "description": "1周后复诊，患者体温正常，咳嗽明显好转，复查胸片提示右下肺炎症明显吸收。",
+      "narrative": "恭喜通关！患者经过规范的抗感染治疗，肺炎逐渐吸收好转。CAP治疗的成功关键在于：早期诊断、规范评估、正确选择治疗场所和抗感染方案、以及充分的随访。",
+      "options": [],
+      "timeLimit": 30,
+      "score": 5,
+      "nextNodes": [],
+      "isEndNode": true
+    }
+  ]
+}
